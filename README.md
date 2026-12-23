@@ -175,6 +175,10 @@ answer fails the run; `--judge-gate` also fails it on answers nobody could score
 - **Drafts that never break the build.** Tag a new or exploratory test `@draft`: it is skipped by default, runs with
   `run --drafts`, is listed apart in `SUMMARY.md` and never fails the run or counts as coverage. No retries, no
   quarantine lists.
+- **Journeys: user flows as data.** A flow an agent or a person walked through is a small YAML file (actors, setup,
+  steps such as `tap`, `fill`, `see`, `ask`, `shot`) that runs as a normal credless test. When a step fails, the run
+  keeps the screen as text, so the step is repaired from what was really there, never by a guess
+  ([how](docs/site/journeys.md)).
 - **Built for coding agents.** An [Agent Skill](packages/kit/skills/e2e-testing/SKILL.md) that teaches the testing
   method, a Claude Code plugin with a hook that blocks secret-reading commands, a Cursor rule and an `AGENTS.md`
   snippet.
@@ -364,8 +368,8 @@ assistants is in [llms.txt](llms.txt).
 | Version | What lands | Out |
 |---|---|---|
 | **v0.1** | CLI (`init`, `doctor`, `run`, `health`, `seed`, `report`, `evidence`, `check-tests`, `demo`, `demo --plant-secret`); broker; egress proxy with resolve-then-pin and private-range refusal; canary; test-code lint gate; advisory worker shim; session revocation at cleanup; scrub, scan, quarantine and fail-closed evidence including CTRF, JUnit, blob and the HTML report's embedded zip; Playwright 1.65 `trace.secrets` when available; demo app with the reference test-API server; skill, plugin, hook, templates; the GitHub Action | MCP server, Docker `--isolate`, Clerk and Supabase providers, flake history, OCR, visual diff, mobile |
-| **v0.2** (now) | Answers a model wrote: `judgeAnswer()` with markers, a rubric scored after the run by a judge command or agent, the quote check, `JUDGE.md`, `run --judge`, `--judge-gate`, `credless judge <run>`; `@draft` tests and `run --drafts`; visible-only `see()`; WebKit guard rules; a contract check that every route requires the key | |
-| **v0.3** | `run --isolate` (network namespace, sidecar proxy); the broker as its own process; session re-mint on expiry; an MCP server; a run queue so an agent requests runs from a machine whose person holds the key; journeys (user flows as data); Mailpit adapter polished; TOTP helper with the secret in the broker; backend brief verified against two external backends; SBOM per release | hosted anything, auto-healing |
+| **v0.2** (now) | Answers a model wrote: `judgeAnswer()` with markers, a rubric scored after the run by a judge command or agent, the quote check, `JUDGE.md`, `run --judge`, `--judge-gate`, `credless judge <run>`; `@draft` tests and `run --drafts`; journeys (user flows as data, `*.journey.yaml`) with `journeys()` and `check-journeys`; visible-only `see()`; WebKit guard rules; a contract check that every route requires the key | |
+| **v0.3** | `run --isolate` (network namespace, sidecar proxy); the broker as its own process; session re-mint on expiry; an MCP server; a run queue so an agent requests runs from a machine whose person holds the key; journeys on simulators and connected devices; Mailpit adapter polished; TOTP helper with the secret in the broker; backend brief verified against two external backends; SBOM per release | hosted anything, auto-healing |
 | **v0.4** | Clerk testing-token and Supabase session providers; OIDC key sources for GitHub and GitLab CI; audit export per run; flake history and quarantine list; failure triage in `SUMMARY.md`; `shell --as <persona>` through the same proxy and scrub | |
 | **v1.0** | Core contract 1.0 (frozen routes, versioned header); config schema 1.0; adapter interfaces frozen; Node 26 in engines; threat model reviewed externally; 90 days without a breaking change | hosted dashboard, visual regression, mobile native, auto-healing |
 

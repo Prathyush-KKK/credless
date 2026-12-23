@@ -268,3 +268,26 @@ One line per proposal the v0.1 tasks raised against the frozen interfaces (`docs
 - The predecessor's items still not taken (journeys, the run queue, the native lane) are on the roadmap for v0.3 and
   later; the earlier v0.2 plans (`--isolate`, the broker as its own process, MCP) move to v0.3. Entries above that
   say "v0.2" for those mean v0.3 now.
+
+## 0.2.0: journeys
+
+- Journeys are taken from the predecessor's design (a flow as data, deterministic steps, the screen kept as text when a
+  step fails, drafts), without its app-specific parts: no selectors of one app's chat, no built-in setup kinds, no
+  layout switch. The device lane (simulators, connected phones) is not taken yet; journeys drive browsers.
+- Setup is a list of calls to the app's control extension, one argument each. Only methods the extension class
+  declares are callable: the kit's `Control` (accounts, sessions, mail, teardown, `secret`) and `_`-prefixed names are
+  refused, an override of a kit method included. A YAML file is data an agent writes; it gets the app's state setup
+  and nothing that mints a session or reads mail.
+- Variables come from two places: what a setup call returned (`as: name`, every string, number and boolean by dotted
+  path) and six public fields of an actor's persona. A `SecretValue` is skipped when a result is flattened, so a code
+  can never reach a step's text, a locator or a failure message. A flow that types a secret stays a spec.
+- Everything is filled in before a browser opens, so a wrong name costs no session.
+- `journeys(dir)` returns descriptors and the project's own spec calls `test()`: Playwright places a test where
+  `test()` was called, and a helper that called it inside the kit put every journey at a path in `node_modules`.
+- Every actor needs a `shot` step, drafts included: the fixtures fail a passed test whose persona opened a screen and
+  saved no screenshot, so the check says it before a run does.
+- `ask` reads the newest element its `answer` target names once the text is new and has not changed for two seconds.
+  No model runs in the step; the markers are checked there and the rubric after the run, as with `judgeAnswer()`.
+- `check-journeys` reads only `personas.catalog` from the config (no schema validation), so journeys can be checked
+  in a project whose config still has `init`'s placeholders.
+

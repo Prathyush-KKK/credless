@@ -10,6 +10,7 @@ import { CLI_NAME, KIT_NAME, REPO_URL } from '../brand.ts';
 import { judgeLine } from '../judge/judge.ts';
 import { judgeStage, resolveJudgeCommand } from '../judge/stage.ts';
 import { DEFAULTS, EVIDENCE, EXIT, type ExitCode, PATTERNS } from '../types.ts';
+import { checkJourneys } from './check-journeys.ts';
 import { checkTests, type Engine, formatFinding } from './check-tests.ts';
 import { DEMO_EVIDENCE_DIR, demo } from './demo.ts';
 import { compare, DEFAULT_ANSWERS, type InitAnswers, scanDir, scanExitCode, scrubDir, writeTemplates } from './deps.ts';
@@ -229,6 +230,14 @@ when an answer failed (or, with --judge-gate, when one is unsure or unjudged).`,
     usage: 'check-tests [dir...] [--engine ts|regex]',
     summary: 'the test-code gate: no browser launches, network, process or fs access in test dirs',
     examples: [`${CLI_NAME} check-tests`, `${CLI_NAME} check-tests e2e`],
+  },
+  'check-journeys': {
+    usage: 'check-journeys [dir...] [--config <file>]',
+    summary: 'check the *.journey.yaml user flows: actions, targets, setup names, persona ids',
+    detail: `A journey is a user flow written as data: actors (one persona each), setup calls to your control extension,
+and steps (tap, fill, submit, see, notSee, waitFor, gone, scrollTo, back, open, ask, shot). journeyTests() turns each
+file into a test; this command checks them all without a browser or a key. Exit 1 when one has a problem.`,
+    examples: [`${CLI_NAME} check-journeys`, `${CLI_NAME} check-journeys e2e/journeys`],
   },
   version: { usage: 'version', summary: 'print the version', examples: [`${CLI_NAME} version`] },
   help: {
@@ -750,6 +759,26 @@ export async function main(argv: readonly string[] = process.argv.slice(2), io: 
         for (const f of result.findings) out.write(`${formatFinding(f, cwd)}\n`);
         out.write(
           `check-tests: ${result.files} file(s), ${result.findings.length} finding(s) (${result.engine} engine)\n`,
+        );
+        return result.findings.length ? EXIT.FAIL : EXIT.PASS;
+      } catch (error) {
+        say(error instanceof Error ? error.message : String(error));
+        return EXIT.USAGE;
+      }
+    }
+
+    case 'check-journeys': {
+      const p = parseArgs(rest, { strings: ['config'] });
+      if (isError(p)) return usage(p.error);
+      const targets = p.positionals.length ? p.positionals : fs.existsSync(path.join(cwd, 'e2e')) ? ['e2e'] : [];
+      if (!targets.length) return usage('check-journeys needs a folder (no e2e/ here)');
+      for (const t of targets) if (!fs.existsSync(path.resolve(cwd, t))) return usage(`no such path: ${t}`);
+      try {
+        const result = await checkJourneys(targets, { cwd, configPath: p.flags.config as string | undefined });
+        for (const f of result.findings) out.write(`${f.file}\n${f.problems.map((x) => `  - ${x}`).join('\n')}\n`);
+        out.write(
+          `check-journeys: ${result.files} journey(s)${result.drafts ? `, ${result.drafts} draft(s)` : ''}, ` +
+            `${result.findings.length} with problems (personas: ${result.catalog})\n`,
         );
         return result.findings.length ? EXIT.FAIL : EXIT.PASS;
       } catch (error) {

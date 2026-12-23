@@ -109,6 +109,10 @@ test('W3 a removed member loses access to the workspace document', async ({ pers
   against. `references/judging-answers.md`.
 - A new or exploratory test carries `{ tag: '@draft' }` until it has passed in two runs; drafts run with `--drafts`,
   are listed apart, never fail the run and never count as coverage.
+- A flow you found by walking through the app can be kept as a journey: a `*.journey.yaml` file of actors, setup
+  calls and steps (`tap`, `fill`, `see`, `ask`, `shot`, ...) that runs as a test. Start it as `draft: true`, check it
+  with `credless check-journeys`, and repair a failed step from the screen the run kept in `aria/`.
+  `references/journeys.md`.
 - Test code imports only from `credless` and your own helpers: no `playwright`, no `node:` network or file modules,
   no bare `fetch()`, no `process.env`. `credless check-tests` refuses them because each one is a way around the
   persona's egress proxy or the evidence pipeline.
@@ -157,4 +161,4 @@ challenges the evidence before anything is reported as passing. `references/agen
 - Evidence of a run: `reports/<run id>/` (`evidence.reportsDir`), moved there only after it was scrubbed and
   scanned. The private staging dir where a run lives while it runs is not yours to read.
 - References: `references/method.md` (the seven steps in depth), `framework.md`, `case-list.md`, `running.md`,
-  `evidence-and-triage.md`, `agents.md`, `judging-answers.md`.
+  `evidence-and-triage.md`, `agents.md`, `judging-answers.md`, `journeys.md`.

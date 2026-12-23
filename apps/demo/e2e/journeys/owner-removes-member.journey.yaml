@@ -1,0 +1,25 @@
+# Two actors, each in their own signed-in browser: the owner removes the member, then the member's own screen is
+# checked. The reload is the member's, so what is proven is what the server now tells that person. The button is
+# named after the member as the app shows them, which differs per worker: ${member.displayName} is that name.
+id: JN-owner-removes-member
+title: An owner removes a member, who then sees nothing of the workspace
+source: demo spec, workspaces §3, case 1
+expected: the member's row is gone for the owner, and the member's home no longer lists the workspace
+actors:
+  owner: { persona: owner }
+  member: { persona: member }
+setup:
+  - call: workspace
+    with: { owner: owner, members: [member] }
+    as: shared
+steps:
+  - { on: member, do: see, text: '${shared.name}' }
+  - { on: owner, do: tap, target: { role: link, label: '${shared.name}' } }
+  - { on: owner, do: tap, target: { role: link, label: Members } }
+  - { on: owner, do: tap, target: { role: button, label: 'Remove ${member.displayName}' } }
+  - { on: owner, do: gone, target: { role: button, label: 'Remove ${member.displayName}' } }
+  - { on: owner, do: shot, name: members-after }
+  - { on: member, do: open, text: / }
+  - { on: member, do: see, text: You are in no workspace yet. }
+  - { on: member, do: notSee, text: '${shared.name}' }
+  - { on: member, do: shot, name: home-after }

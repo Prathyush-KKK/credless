@@ -39,7 +39,7 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "check": "pnpm lint && pnpm typecheck && pnpm unit && pnpm contract:check && pnpm catalog:check && pnpm skill:check && pnpm skill:validate && pnpm check-tests && pnpm org-gate && pnpm test:action",
+    "check": "pnpm lint && pnpm typecheck && pnpm unit && pnpm contract:check && pnpm catalog:check && pnpm skill:check && pnpm skill:validate && pnpm check-tests && pnpm check-journeys && pnpm org-gate && pnpm test:action",
     "test": "pnpm check && pnpm selftest",
     "build": "pnpm --filter ./packages/kit build && pnpm --filter ./packages/kit pack:check",
     "lint": "biome check .",
@@ -54,6 +54,7 @@
     "skill:check": "node scripts/skill-sync.mjs --check",
     "skill:validate": "node scripts/skill-validate.mjs",
     "check-tests": "node packages/kit/src/cli.ts check-tests apps/demo/e2e packages/kit/templates/e2e",
+    "check-journeys": "node packages/kit/src/cli.ts check-journeys apps/demo/e2e --config apps/demo/e2e/credless.config.ts",
     "org-gate": "node scripts/org-gate.mjs",
     "test:action": "node --test action/summary.test.mjs",
     "pack:check": "pnpm --filter ./packages/kit build && pnpm --filter ./packages/kit pack:check",

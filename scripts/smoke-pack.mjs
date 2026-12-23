@@ -247,8 +247,8 @@ async function run() {
   );
   const judged = cli(['demo', '--judge', JSON.stringify([process.execPath, judgeScript])]);
   check(
-    `${NAME} demo --judge <a stand-in judge>: the assistant's answer is scored and passes`,
-    judged.status === 0 && judged.all.includes('judge: 1 recorded answer(s): 1 pass'),
+    `${NAME} demo --judge <a stand-in judge>: the assistant's answers (a spec's and a journey's) are scored and pass`,
+    judged.status === 0 && judged.all.includes('judge: 2 recorded answer(s): 2 pass'),
     judged.all,
     judged.seconds,
   );

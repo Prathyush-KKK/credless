@@ -8,6 +8,23 @@ export { clearSecretField, typeSecret } from './fixtures/evidence.ts';
 export { expect, type KitSelfTestOptions, type KitTest, test } from './fixtures/index.ts';
 export { type AnswerToJudge, judgeAnswer } from './fixtures/judge.ts';
 export {
+  ACTIONS as JOURNEY_ACTIONS,
+  type Action as JourneyAction,
+  flatten as flattenSetupResult,
+  type Journey,
+  type JourneyContext,
+  type JourneyResult,
+  journeyFiles,
+  journeyProblems,
+  loadJourneys,
+  runJourney,
+  type SetupCall,
+  type Step as JourneyStep,
+  setupMethods,
+  type Target as JourneyTarget,
+} from './journeys/journey.ts';
+export { JOURNEY_TAG, type JourneyTest, journeys } from './journeys/tests.ts';
+export {
   type Criterion,
   type CriterionScore,
   DEFAULT_THRESHOLD,

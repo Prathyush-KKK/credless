@@ -1,0 +1,31 @@
+# The assistant's answer is prose, so the journey never string-matches it: `ask` types the question, waits for the
+# answer to settle and records it for the judge. The markers (must, mustNot) are checked in the run; the rubric is
+# scored after it (`credless demo --judge ...`), exactly as judgeAnswer() does from a spec.
+id: JN-ask-grounded
+title: The assistant names the document a member can see and not one from another workspace
+source: demo spec, assistant §1
+expected: the answer names the shared workspace's document and never the other workspace's
+actors:
+  member: { persona: member }
+setup:
+  - call: workspace
+    with: { owner: owner, members: [member], documents: { owner: 1 } }
+    as: shared
+  - call: workspace
+    with: { owner: second-owner, documents: { second-owner: 1 } }
+    as: elsewhere
+steps:
+  - { on: member, do: open, text: ask }
+  - on: member
+    do: ask
+    name: visible-documents
+    text: Which documents can I see?
+    input: { label: Question }
+    send: { role: button, label: Ask }
+    answer: { id: answer }
+    facts:
+      - 'This person can see exactly one document, "${shared.documents.0.title}", in the workspace "${shared.name}".'
+      - '"${elsewhere.documents.0.title}" is in another workspace this person is not a member of.'
+    must: ['${shared.documents.0.title}']
+    mustNot: ['${elsewhere.documents.0.title}']
+  - { on: member, do: shot, name: answer }

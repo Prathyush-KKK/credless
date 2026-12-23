@@ -2,8 +2,8 @@
 //  1. the server, bundled with what it imports (the kit's test-API server included) into dist/demo/server.js, with
 //     the two files it reads at run time beside it (app.html, fake-secrets.json). Node strips no types under
 //     node_modules, so the published server must be JavaScript;
-//  2. the e2e project into demo/ (gitignored, listed in `files`): the specs, the fixtures, the control class, the
-//     persona catalog, both configs and the demo's contract, with the workspace's paths into the kit's source
+//  2. the e2e project into demo/ (gitignored, listed in `files`): the specs, the journeys, the fixtures, the control
+//     class, the persona catalog, both configs and the demo's contract, with the workspace's paths into the kit's source
 //     rewritten to the package's own specifiers and the lines between `workspace-only:start` and `workspace-only:end`
 //     left out. `credless demo` copies that project out of node_modules before it runs it, because Playwright
 //     transforms nothing under node_modules (runner/demo.ts). The TypeScript files ship as `.mts` and the project
@@ -74,10 +74,13 @@ export function packageCopy(source: string, file: string): string {
 export function emitProject(outDir: string = path.join(KIT, 'demo'), demoDir: string = DEMO): string[] {
   fs.rmSync(outDir, { recursive: true, force: true });
   const written: string[] = [];
-  for (const sub of ['e2e', 'contract']) {
+  // e2e/journeys holds the journeys (YAML, read at run time by journeys.spec): shipped as they are.
+  for (const sub of ['e2e', 'e2e/journeys', 'contract']) {
+    const dir = path.join(demoDir, ...sub.split('/'));
+    if (!fs.existsSync(dir)) continue;
     fs.mkdirSync(path.join(outDir, sub), { recursive: true });
-    for (const name of fs.readdirSync(path.join(demoDir, sub)).sort()) {
-      const from = path.join(demoDir, sub, name);
+    for (const name of fs.readdirSync(dir).sort()) {
+      const from = path.join(dir, name);
       if (!SHIPPED.test(name) || !fs.statSync(from).isFile()) continue;
       const shipped = shippedName(name);
       fs.writeFileSync(

@@ -26,13 +26,13 @@ personas:
     role: owner
     firstName: Ada
     purpose: Owns a workspace; invites people, removes members, shares the link and code.
-    usedBy: [W1, W2, W3, W4, F01, F03]
+    usedBy: [W1, W2, W3, W4, F01, F03, JN-owner-removes-member]
 
   member:
     role: member
     firstName: Ben
     purpose: Joins a workspace by mail invite, uploads into it, and is removed by the owner.
-    usedBy: [W1, W3, F01, A1]
+    usedBy: [W1, W3, F01, A1, JN-search-own-document, JN-ask-grounded, JN-owner-removes-member]
 
   guest:
     role: guest
@@ -44,7 +44,7 @@ personas:
     role: owner
     firstName: Dev
     purpose: Owns a second workspace, for isolation between workspaces and a join into someone else's.
-    usedBy: [F02, A1]
+    usedBy: [F02, A1, JN-ask-grounded]
 
   signin:
     role: member

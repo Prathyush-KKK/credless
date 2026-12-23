@@ -14,6 +14,7 @@ the evidence. Start with the [quickstart](quickstart.md).
 | [Backend](backend.md) | What your backend builds: the seven routes behind five locks |
 | [Evidence](evidence.md) | The folder, `SUMMARY.md`, the contact sheet, how to triage |
 | [Judging AI answers](judging.md) | `judgeAnswer()`: markers in the test, a rubric after the run, the quote check, judge commands |
+| [Journeys](journeys.md) | User flows as data: `*.journey.yaml` files that run as tests, the steps, setup, `ask`, and repairing a failed step from the kept screen |
 | [Agents](agents.md) | The skill, the Claude Code plugin, Cursor, `AGENTS.md`, and the rules the agent follows |
 | [Security](security.md) | The short form of [SECURITY.md](../../SECURITY.md) |
 | [FAQ](faq.md) | Why not `storageState`, why a broker, is it a sandbox (no), and the name |

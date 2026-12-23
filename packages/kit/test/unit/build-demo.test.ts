@@ -65,6 +65,8 @@ describe('emitProject', () => {
         'e2e/fixtures.mts',
         'e2e/plant-secret.spec.mts',
         'e2e/sign-in.spec.mts',
+        'e2e/journeys.spec.mts',
+        'e2e/journeys/search-own-document.journey.yaml',
         'contract/demo.openapi.yaml',
         'package.json',
       ]),

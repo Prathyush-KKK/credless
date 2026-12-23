@@ -1,0 +1,22 @@
+# A member finds a document of their workspace through search and opens it. One actor, state from one setup call,
+# every target named the way a person would name it (a label, a link's text), and one shot of what was checked.
+id: JN-search-own-document
+title: A member searches for a document of their workspace and opens it
+source: demo spec, workspaces §2 (search)
+expected: the search lists the workspace's document by its title and its page opens
+actors:
+  member: { persona: member }
+setup:
+  - call: workspace
+    with: { owner: owner, members: [member], documents: { owner: 1 } }
+    as: shared
+steps:
+  - { on: member, do: tap, target: { role: link, label: Search } }
+  - { on: member, do: fill, target: { label: Search }, text: '${shared.documents.0.title}' }
+  - { on: member, do: submit }
+  - { on: member, do: waitFor, target: { role: link, label: '${shared.documents.0.title}' } }
+  - { on: member, do: shot, name: results }
+  - { on: member, do: tap, target: { role: link, label: '${shared.documents.0.title}' } }
+  - { on: member, do: waitFor, target: { id: document-title } }
+  - { on: member, do: see, text: 'In ${shared.name}' }
+  - { on: member, do: shot, name: document }

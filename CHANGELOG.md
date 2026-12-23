@@ -5,7 +5,8 @@ minor version may change the contract, the config schema or an adapter interface
 
 ## 0.2.0 (unreleased)
 
-Answers a model wrote are judged, not string-matched; drafts never break the build.
+Answers a model wrote are judged, not string-matched; drafts never break the build; user flows are kept as data
+(journeys).
 
 - **`judgeAnswer()`** records an answer an AI feature wrote (a chat reply, a summary) with the question, the facts it
   is graded against, and markers. Markers (`must`, `mustNot`) are checked in the test at once; a rubric
@@ -21,6 +22,15 @@ Answers a model wrote are judged, not string-matched; drafts never break the bui
   fail the run and never count as coverage.
 - The demo has an assistant (`/ask`) that answers in prose, and spec A1 records its answer; `credless demo --judge`
   scores it. The skill has a reference for writing judged tests and for scoring as the judge agent.
+- **Journeys**: a user flow as data. A `*.journey.yaml` file names its actors (one persona each, one signed-in
+  browser each), the setup calls to the app's control extension, and its steps (`tap`, `fill`, `submit`, `see`,
+  `notSee`, `waitFor`, `gone`, `scrollTo`, `back`, `open`, `ask`, `shot`), each on a target named by test id, label,
+  text or role. `journeys(dir)` gives one test per file (`test(j.title, { tag: j.tags }, j.run)`), tagged `@journey`,
+  and `@draft` while `draft: true`. Steps name what setup made as `${name.path}` and an actor's public details as
+  `${actor.displayName}`; secret values are never names. A failed step keeps the screen as an aria snapshot in the
+  evidence and says which file; `optional` steps cover screens that only sometimes show; `ask` records a model's
+  answer for the judge. `credless check-journeys` checks every file without a browser or a key. The demo has three
+  (`apps/demo/e2e/journeys/`). Docs: `docs/site/journeys.md`; the skill has `references/journeys.md`.
 - The roadmap's next items (`run --isolate`, the broker as its own process, an MCP server, ...) move to v0.3.
 
 Fixes found by the predecessor's later runs, ported without its app-specific parts:
